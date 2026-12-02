@@ -1,4 +1,13 @@
+static void	append_node(t_stack *s, t_node *node)
+{
+
+}
+
+
+
+
 //this ft help us add the number to our stack we need steps to stop at the last node cuz we worked with circular doubly linked list where the last node is point to the first one if we doo != NULL its will loop forever -_-
+
 int add_number(t_ctx *c, int num)
 {
 	t_node *node;
