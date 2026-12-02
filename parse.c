@@ -15,10 +15,58 @@ static int	set_flag(t_ctx *c, char *flag)
 	else if (same_str(flag , "--adaptive"))
 		c->strategy = ADAPTIVE;
 	else
-		return 0;
-	return 1;
+		return (0);
+	return (1);
 }
 
+//we will use double pointer just to change the real pointer not just the copy of it in the ft
+//we just check the sign of the number (passed arguments to the program)
+
+static int read_sign(char **s)
+{
+	int sign;
+
+	sign = 1;
+	if (**s == '+' || **s == '-')
+	{
+		if (**s == '-')
+			sign = -1;
+		(*s)++;
+	}
+	return (sign);
+}
+
+
+//read the number just check like atoi check positive negative and store them
+//we did change the number using the pointer cuz we need return value 1 or 0 to indicate success or failure of the ft
+
+static int read_number(char **s, int *num)
+{
+	long n;
+	int sign;
+	int digits;
+
+	sign = read_sign(s);
+	n = 0;
+	digits = 0;
+	while(**s >= '0' && **s <= '9')
+	{
+		n = n * 10 + (**s - '0');
+		if (n > 2147483648L)
+			return (0);
+		(*s)++;
+		digits++;
+	}
+	n = n * sign;
+	//here we just check for the edge cases if its no number or the number is out of range
+	if (digits == 0 || n > 2147483648L || n < -2147483648L)
+		return (0);
+	*num = (int)n;
+	return (1);
+}
+
+//here we parce the passed arguments 
+//we need ft to add arguments to the stack that passed and was checked by our ft
 static int parce_arg(t_ctx *c, char *s)
 {
 	int num;
@@ -27,8 +75,19 @@ static int parce_arg(t_ctx *c, char *s)
 	found = 0;
 	while(*s)
 	{
-
+		while(*s == ' ')
+			s++;
+		if (*s == '\0')
+			break;
+		if (!read_number(&s, &num))
+			return (0);
+		if (*s != '\0' && *s != ' ')
+			return (0);
+		if (!add_number(c, num))
+			return (0);
+		found = 1;
 	}
+	return (found);
 }
 
 
