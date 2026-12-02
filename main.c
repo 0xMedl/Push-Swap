@@ -30,8 +30,17 @@ static void init_ctx(t_ctx *c) {
   c->strategy = ADAPTIVE;
   c->method = ADAPTIVE;
 }
+static void fail(t_ctx *c) {
+  free_stack(&c->a); // free stack if there any error
+  free_stack(&c->b);
+  write(2, "Error\n", 6); // print error to indicat errors
+  exit(1); // exit ft terminat the proccess of this program without needed to
+           // return 0 in the main ft as subject required
+}
 
-int main() {
+int main(int argc, char **argv) {
   t_ctx c;
   init_ctx(&c);
+  if (!read_args(&c, argc, argv))
+    fail(&c);
 }
