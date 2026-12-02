@@ -21,6 +21,9 @@ static void init_ctx(t_ctx *c) {
   c->b.top = NULL;
   c->b.count = 0;
   init_moves(&c->moves);
+  c->disorder = 0.0;
+  c->name = "Adaptive"; // added adaptive for the default one if the user did
+                        // not enter any flag
 }
 
 int main() {
