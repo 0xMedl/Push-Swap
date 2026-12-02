@@ -22,8 +22,13 @@ static void init_ctx(t_ctx *c) {
   c->b.count = 0;
   init_moves(&c->moves);
   c->disorder = 0.0;
-  c->name = "Adaptive"; // added adaptive for the default one if the user did
-                        // not enter any flag
+  c->name = "Adaptive";    // added adaptive for the default one if the user did
+                           // not enter any flag
+  c->big_o = "O(n log n)"; // big o what the complexity of the method we will
+                           // use for sorting
+  c->bench = 0;
+  c->strategy = ADAPTIVE;
+  c->method = ADAPTIVE;
 }
 
 int main() {
