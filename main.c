@@ -26,7 +26,7 @@ static void init_ctx(t_ctx *c) {
                            // not enter any flag
   c->big_o = "O(n log n)"; // big o what the complexity of the method we will
                            // use for sorting
-  c->bench = 0;
+  c->bench ;
   c->strategy = ADAPTIVE;
   c->method = ADAPTIVE;
 }
