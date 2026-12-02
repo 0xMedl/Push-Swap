@@ -2,7 +2,7 @@
 
 //ft parse each flag and see if it in the input just check and assign its flag that we will work with it
 
-int	set_flag(t_ctx *c, char *flag)
+static int	set_flag(t_ctx *c, char *flag)
 {
 	if (same_str(flag, "--bench"))
 		c->bench = 1;
@@ -14,9 +14,21 @@ int	set_flag(t_ctx *c, char *flag)
 		c->strategy = COMPLEX;
 	else if (same_str(flag , "--adaptive"))
 		c->strategy = ADAPTIVE;
-	else 
+	else
 		return 0;
 	return 1;
+}
+
+static int parce_arg(t_ctx *c, char *s)
+{
+	int num;
+	int found;
+
+	found = 0;
+	while(*s)
+	{
+
+	}
 }
 
 
