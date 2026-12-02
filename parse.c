@@ -20,6 +20,7 @@ int	set_flag(t_ctx *c, char *flag)
 }
 
 
+//read the arguments and check if its match using helper ft named set flag
 int	read_args(t_ctx *c, int argc, char **argv)
 {
 	int arg;
