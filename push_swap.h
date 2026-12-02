@@ -4,10 +4,14 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#define ADAPTIVE 0 //based one the disorder if (discorder < 0.5 == selection ) (disorder = 0.5 == chunk sort) (disorder > 0.5 == Radix)
-#define SIMPLE 1 //selection sort
-#define MEDIUM 2 //chunk sort
-#define COMPLEX 3 //radix sort
+//based one the disorder if (discorder < 0.5 == selection ) (disorder = 0.5 == chunk sort) (disorder > 0.5 == Radix)
+#define ADAPTIVE 0
+//selection sort
+#define SIMPLE 1
+//chunk sort
+#define MEDIUM 2
+//radix sort
+#define COMPLEX 3
 //turk got removed because its On^2 so we will use radix
 
 typedef struct s_node {
