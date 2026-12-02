@@ -1,9 +1,22 @@
 #include "push_swap.h"
 
+//ft parse each flag and see if it in the input just check and assign its flag that we will work with it
+
 int	set_flag(t_ctx *c, char *flag)
 {
 	if (same_str(flag, "--bench"))
 		c->bench = 1;
+	else if (same_str(flag, "--simple"))
+		c->strategy = SIMPLE;
+	else if (same_str(flag , "--medium"))
+		c->strategy = MEDIUM;
+	else if (same_str(flag , "--complex"))
+		c->strategy = COMPLEX;
+	else if (same_str(flag , "--adaptive"))
+		c->strategy = ADAPTIVE;
+	else 
+		return 0;
+	return 1;
 }
 
 
