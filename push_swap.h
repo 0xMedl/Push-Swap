@@ -8,7 +8,7 @@
 #define SIMPLE 1
 #define MEDIUM 2
 #define COMPLEX 3
-#define TURK 4
+//turk got removed because its On^2 so we will use radix
 
 typedef struct s_node {
   int number;
