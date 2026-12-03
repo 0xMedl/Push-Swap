@@ -13,3 +13,20 @@ void choose_method(t_ctx *c)
 	else
 		c->method = COMPLEX;
 }
+
+//we set lables for each passed flag because adaptive can use simple , medium and Complex based on the disorder
+void set_labels(t_ctx *c)
+{
+	c->name = "Adaptive";
+	if (c->strategy == SIMPLE)
+		c->name = "simple";
+	else if (c->strategy == MEDIUM)
+		c->name = "Medium";
+	else if (c->strategy == COMPLEX)
+			c->name = "Complex";
+	c->big_o = "O(n log n)";
+	if (c->method == SIMPLE)
+		c->big_o = "O(n^2)";
+	else if (c->method == MEDIUM)
+			c->big_o = "O(n\xe2\x88\x9an)";
+}

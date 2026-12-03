@@ -48,5 +48,6 @@ int main(int argc, char **argv) {
 		assign_ranks(&c.a);
 		c.disorder = compute_disorder(&c.a);
 		choose_method(&c);
+		set_labels(&c);
 	}
 }
