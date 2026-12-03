@@ -19,9 +19,6 @@ static void	append_node(t_stack *s, t_node *node)
 	s->count++;
 }
 
-
-
-
 //this ft help us add the number to our stack we need steps to stop at the last node cuz we worked with circular doubly linked list where the last node is point to the first one if we doo != NULL its will loop forever -_-
 
 int add_number(t_ctx *c, int num)
@@ -49,4 +46,24 @@ int add_number(t_ctx *c, int num)
 	return (1);
 }
 
+//added function that free the stack if any error happned
+//again we use count because its circular linked list we store how much number we have in our node
 
+void free_stack(t_stack *s)
+{
+	t_node *curr;
+	t_node *after;
+	int	step;
+
+	curr = s->top;
+	step = 0;
+	while(step < s->count)
+	{
+		after = curr->next;
+		free(curr);
+		curr = after;
+		step++;
+	}
+	s->top = NULL;
+	s->count = 0;
+}
