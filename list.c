@@ -48,3 +48,5 @@ int add_number(t_ctx *c, int num)
 	append_node(&c->a, node);
 	return (1);
 }
+
+
