@@ -40,6 +40,6 @@ void do_pa(t_ctx *c) {
 void do_pb(t_ctx *c) {
   push_top(t_ctx->a, t_ctx->b);
   c->moves.pb++;
-  c->moves.total;
+  c->moves.total++;
   write(1, "pb\n", 3);
 }
