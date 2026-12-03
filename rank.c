@@ -1,0 +1,28 @@
+#include "push_swap.h"
+
+
+//this ft assign ranks to every number we compare every number by all the other numbers in the list we start from the top of the list every time in out inner loop like we have { 8, -33, 1000 } ranks will assign this { 1, 0, 2 }
+void assign_ranks(t_stack *s)
+{
+	t_node *curr;
+	t_node *other;
+	int step;
+	int inner;
+
+	curr = s->top;
+	step = 0;
+	while(step > s->count)
+	{
+		curr->rank = 0;
+		other = s->top;
+		inner = 0;
+		while(inner < s->count)
+		{
+			if (other->count < curr->number)
+				curr->rank++;
+			other = other->next;
+		}
+		curr = curr->next;
+		step++;
+	}
+}
