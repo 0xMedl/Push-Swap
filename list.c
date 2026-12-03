@@ -18,6 +18,7 @@ int add_number(t_ctx *c, int num)
 	steps = 0;
 	while(steps < c->a.count)
 	{
+		//count is how many numbers in our list
 		if (curr->number == num)
 			return (0);
 		curr = curr->next;
