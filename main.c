@@ -49,5 +49,7 @@ int main(int argc, char **argv) {
 		c.disorder = compute_disorder(&c.a);
 		choose_method(&c);
 		set_labels(&c);
+		if (!is_sorted(&c.a))
+			run_method(&c);
 	}
 }
