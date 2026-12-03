@@ -67,3 +67,22 @@ double compute_disorder(t_stack *s)
 	pairs = (double)s->count * (s->count - 1) / 2.0;
 	return ((double)count_mistakes(s) / pairs);
 }
+
+//ft for checking is the passed number is sorted if it sorted we need to sort it
+
+int is_sorted(t_stack *s)
+{
+	t_node *curr;
+	int step;
+
+	curr = s->top;
+	step = 0;
+	while(step < s->count - 1)
+	{
+		if (curr->rank > curr->next->rank)
+			return (0);
+		curr = curr->next;
+		step++;
+	}
+	return (1);
+}
