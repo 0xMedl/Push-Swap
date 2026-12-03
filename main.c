@@ -43,4 +43,10 @@ int main(int argc, char **argv) {
   init_ctx(&c);
   if (!read_args(&c, argc, argv))
     fail(&c);
+	if (c.a.count > 0)
+	{
+		assign_ranks(&c.a);
+		c.disorder = compute_disorder(&c.a);
+
+	}
 }
