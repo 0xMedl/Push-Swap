@@ -5,8 +5,18 @@ static void	append_node(t_stack *s, t_node *node)
 	if (s->count == 0)
 	{
 		s->top = node;
-		node->prev
+		node->next = node;
+		node->prev = node;
 	}
+	else
+	{
+		tail = s->top->prev;
+		node->prev = tail;
+		node->next = s->top;
+		tail->next = node;
+		s->top->prev = node;
+	}
+	s->count++;
 }
 
 
