@@ -26,3 +26,44 @@ void assign_ranks(t_stack *s)
 		step++;
 	}
 }
+
+static long count_mistakes(t_stack *s)
+{
+	t_node *curr;
+	t_node *other;
+	long mistakes;
+	int step;
+	int inner;
+
+	mistakes = 0;
+	curr = s->top;
+	step = 0;
+
+	while(step < s->count)
+	{
+		other = curr->next;
+		inner = step + 1;
+		while(inner < s->count)
+		{
+			if (curr->rank < other->rank)
+				mistakes++;
+			other = other->next;
+			inner++;
+		}
+		curr = curr->next;
+		step++;
+	}
+	return (mistakes);
+}
+
+//this ft compute disorder 1 is the stack fully reversed 0.5 partially reversed 0 is sorted
+
+double compute_disorder(t_stack *s)
+{
+	doubles pairs;
+
+	if (s->count < 2)
+		return (0.0);
+	pairs = (double)s->count * (s->count - 1) / 2.0;
+	return ((double)count_mistakes(s) / pairs);
+}
