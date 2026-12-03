@@ -1,6 +1,5 @@
 #include "push_swap.h"
 
-
 //this ft assign ranks to every number we compare every number by all the other numbers in the list we start from the top of the list every time in out inner loop like we have { 8, -33, 1000 } ranks will assign this { 1, 0, 2 }
 void assign_ranks(t_stack *s)
 {
