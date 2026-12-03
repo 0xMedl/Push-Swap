@@ -27,6 +27,7 @@ void assign_ranks(t_stack *s)
 	}
 }
 
+//this ft compute mistakes check every number in our stack and see if any one smalled than it and add + 1t our returned
 static long count_mistakes(t_stack *s)
 {
 	t_node *curr;
@@ -56,7 +57,7 @@ static long count_mistakes(t_stack *s)
 	return (mistakes);
 }
 
-//this ft compute disorder 1 is the stack fully reversed 0.5 partially reversed 0 is sorted
+//this ft compute disorder 1 is the stack fully reversed 0.5 partially reversed 0 is sorted  we use mistakes and we dived it by our pairs we have like every one with the other the formula is ({count * count - 1} / 2)
 
 double compute_disorder(t_stack *s)
 {
