@@ -1,6 +1,12 @@
 static void	append_node(t_stack *s, t_node *node)
 {
+	t_node *tail;
 
+	if (s->count == 0)
+	{
+		s->top = node;
+		node->prev
+	}
 }
 
 

@@ -53,10 +53,4 @@ typedef struct s_ctx {
   int method;
 } t_ctx;
 
-typedef struct s_plan {
-  int steps_a;
-  int steps_b;
-  int cost;
-} t_plan;
-
 #endif
