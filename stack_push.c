@@ -1,5 +1,8 @@
 #include "push_swap.h"
 
+// when we want to push the top of a stack to other stack from a to v we need to
+// detach the node from the top of stack a and attach it to top of stack b
+
 static t_node *detach_to(t_stack *s) {
   t_node *node;
   if (s->count == 1)
@@ -13,7 +16,9 @@ static t_node *detach_to(t_stack *s) {
   return (node);
 }
 
-static void attach_top(t_stack *s, t_node *node) {
+// attach to the stack
+
+static void attach_to(t_stack *s, t_node *node) {
   if (s->count == 0) {
     node->next = node;
     node->prev = node;
@@ -23,9 +28,11 @@ static void attach_top(t_stack *s, t_node *node) {
     s->top->prev->next = node;
     s->top->prev = node;
   }
-  s - ?
+  s->top = node;
+  s->count++;
 }
 
+// main push a and push b ft
 void push_top(t_stack *from, t_stack *to) {
   if (from->count == 0)
     return;
