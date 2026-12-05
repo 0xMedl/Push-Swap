@@ -3,6 +3,8 @@
 // sort just the three lefts in the stack if we have like top = 10 , mid = 8 ,
 // bot = 20 we just need to swap top and mid and we got the stack sorted
 
+// we have 5 combs of how the 3 numbers are not sorted
+
 void sort_three(t_ctx *c) {
   int top;
   int mid;
@@ -14,6 +16,16 @@ void sort_three(t_ctx *c) {
 
   if (top > mid && mid < bot && top < bot)
     do_sa(c);
+  else if (top > mid && mid > bot) {
+    do_sa(c);
+    do_rra(c);
+  } else if (top > mid && mid < bot)
+    do_ra(c);
+  else if (top < mid && mid > bot && top < bot) {
+    do_rra(c);
+    do_sa(c);
+  } else if (top < mid && mid > bot)
+    do_rra(c);
 }
 
 // this ft sort the left in the the stack a
