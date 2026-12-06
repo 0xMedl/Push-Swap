@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/06 12:54:02 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
@@ -48,15 +60,14 @@ typedef struct s_moves {
 
 // context included all informations
 typedef struct s_ctx {
-  t_stack a;
-  t_stack b;
-  t_moves moves;
-  double disorder;
-  char *name;
-  char *big_o;
-  int bench;
-  int strategy;
-  int method;
-} t_ctx;
-
+  t_stack a; //first stack.
+  t_stack b; //first stack.
+  t_moves moves; //how many ops we took in total.
+  double disorder; //the disorder score (0->1)
+  char *name; //name of benchmark
+  char *big_o; //benchmarkk upperbound.
+  int bench; //1; if bench was passed as cli arg, 0 otherwise.
+  int strategy; //the strategy the user asked for; Ada, Simp, Med, Comp
+  int method; //the sorting algorithm we use.
+} t_ctx; 
 #endif
