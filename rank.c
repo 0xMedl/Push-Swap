@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rank.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 13:18:28 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/06 13:19:04 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 // this ft assign ranks to every number we compare every number by all the other
@@ -43,7 +55,7 @@ static long count_mistakes(t_stack *s) {
     other = curr->next;
     inner = step + 1;
     while (inner < s->count) {
-      if (curr->rank < other->rank)
+      if (curr->rank > other->rank)
         mistakes++;
       other = other->next;
       inner++;
