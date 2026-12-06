@@ -11,7 +11,7 @@ void assign_ranks(t_stack *s) {
 
   curr = s->top;
   step = 0;
-  while (step > s->count) {
+  while (step < s->count) {
     curr->rank = 0;
     other = s->top;
     inner = 0;
@@ -19,6 +19,7 @@ void assign_ranks(t_stack *s) {
       if (other->number < curr->number)
         curr->rank++;
       other = other->next;
+      inner++;
     }
     curr = curr->next;
     step++;
