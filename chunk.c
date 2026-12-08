@@ -6,13 +6,14 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:30:10 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/08 13:47:59 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:07:59 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
-int	window_size(size, c)
+int	window_size(int size, double  c)
 {
 	int	root;
 
@@ -31,20 +32,27 @@ Phase 2:
 	3- calculate the distance from r to the top, decide which ops you should use.
 	4- Push to top, then to A.
 */
-void	seek_and_destroy(t_ctx *ctxt, int min, int max)
+void	seek_and_destroy(t_ctx ctxt, int min, int max)
 {
-	int	how_much = max - min + 1;
-	//interate top of stack a, if top in [min, max]-> push to b.
-	while (how_much > 0)
-	{
-		if (check_in_range(ctxt->a.top->rank))
-		{
-			do_pb(ctxt);
-			how_much--;
-		}
-	}
+  int n;
+  int w;
+  int desired_rank;
+  int remainder;//suppose the we have n = 10, then w = 4 => we'll get two items left.
+
+  n = ctxt.a.count;
+  w = window_size(n, 3/2);
+  remainder = n % w;
+  //phase 1;
 }
+/*
 while (k<= size)
 
 	seek_and_destroy(t_stack *a,  t_stack *b , k + w, k + w)
 	k += w
+*/
+int main()
+{
+  int l = window_size(10, 1.5);
+  printf("%d\n", l);
+  return (0);
+}
