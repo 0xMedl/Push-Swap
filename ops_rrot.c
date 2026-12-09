@@ -10,8 +10,8 @@ void do_rra(t_ctx *c) {
 void do_rrb(t_ctx *c) {
   rrotate(&c->b);
   c->moves.rrb++;
-  c->moves->total++;
-  write(1, rrb\n, 4);
+  c->moves.total++;
+  write(1, "rrb\n", 4);
 }
 
 void do_rrr(t_ctx *c) {

@@ -69,5 +69,45 @@ typedef struct s_ctx {
   int bench; //1; if bench was passed as cli arg, 0 otherwise.
   int strategy; //the strategy the user asked for; Ada, Simp, Med, Comp
   int method; //the sorting algorithm we use.
-} t_ctx; 
+} t_ctx;
+
+int		add_number(t_ctx *c, int num);
+void	free_stack(t_stack *s);
+int		read_args(t_ctx *c, int argc, char **argv);
+void	rotate(t_stack *s);
+void	rrotate(t_stack *s);
+void	swap_top(t_stack *s);
+void	push_top(t_stack *from, t_stack *to);
+void	do_sa(t_ctx *c);
+void	do_sb(t_ctx *c);
+void	do_ss(t_ctx *c);
+void	do_pa(t_ctx *c);
+void	do_pb(t_ctx *c);
+void	do_ra(t_ctx *c);
+void	do_rb(t_ctx *c);
+void	do_rr(t_ctx *c);
+void	do_rra(t_ctx *c);
+void	do_rrb(t_ctx *c);
+void	do_rrr(t_ctx *c);
+void	assign_ranks(t_stack *s);
+double	compute_disorder(t_stack *s);
+int		is_sorted(t_stack *s);
+int		position_of_rank(t_stack *s, int rank);
+void	bring_to_top_a(t_ctx *c, int pos);
+void	bring_to_top_b(t_ctx *c, int pos);
+int		same_str(char *x, char *y);
+int		str_len(char *s);
+void	put_str(int fd, char *s);
+void	put_nbr(int fd, int n);
+void	put_percent(int fd, double pct);
+void	print_bench(t_ctx *c);
+void	choose_method(t_ctx *c);
+void	set_labels(t_ctx *c);
+void	run_method(t_ctx *c);
+void	simple_sort(t_ctx *c);
+void	chunk_sort(t_ctx *c);
+void	radix_sort(t_ctx *c);
+void	sort_three(t_ctx *c);
+void	sort_small(t_ctx *c);
+
 #endif

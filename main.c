@@ -64,4 +64,7 @@ int main(int argc, char **argv) {
 		if (!is_sorted(&c.a))
 			run_method(&c);
 	}
+  free_stack(&c.a);
+  free_stack(&c.b);
+  return 0;
 }

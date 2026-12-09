@@ -1,7 +1,7 @@
 #include "push_swap.h"
 
 // count the window size of the chunk
-int window_size(int count) {
+static int window_size(int count) {
   int root;
 
   root = 1;
@@ -10,12 +10,12 @@ int window_size(int count) {
   return (root + root / 2);
 }
 
-void push_to_b(t_ctx *c, int window) {
+static void push_to_b(t_ctx *c, int window) {
   int pushed = 0;
   while (c->a.count > 0) {
     if (c->a.top->rank <= pushed + window) {
       do_pb(c);
-      if (c->a.top->rank <= pushed && c->a.count > 1)
+      if (c->b.count > 1 && c->b.top->rank <= pushed)
         do_rb(c);
       pushed++;
     } else {
@@ -26,7 +26,7 @@ void push_to_b(t_ctx *c, int window) {
 
 static void pull_phase(t_ctx *c) {
   while (c->b.count > 0) {
-    bring_to_top_b(c, position_of_rank(&c->b), c->b.count);
+    bring_to_top_b(c, position_of_rank(&c->b, c->b.count - 1));
     do_pa(c);
   }
 }

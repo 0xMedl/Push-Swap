@@ -5,6 +5,7 @@
 
 static t_node *detach_to(t_stack *s) {
   t_node *node;
+  node = s->top;
   if (s->count == 1)
     s->top = NULL;
   else {

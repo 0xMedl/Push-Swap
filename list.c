@@ -1,3 +1,5 @@
+#include "push_swap.h"
+
 static void	append_node(t_stack *s, t_node *node)
 {
 	t_node *tail;
@@ -37,7 +39,7 @@ int add_number(t_ctx *c, int num)
 		curr = curr->next;
 		steps++;
 	}
-	node = malloc(sizeof(t_list));
+	node = malloc(sizeof(t_node));
 	if (!node)
 		return (0);
 	node->number = num;
