@@ -24,6 +24,9 @@ void push_to_b(t_ctx *c, int window) {
   }
 }
 
+void pull_phase(t_ctx *c) {}
+
 void chunk_sort(t_ctx *c) {
-  pull_phase(c, push_to_b(c, window_size(c->a.count)));
+  push_to_b(c, window_size(c->a.count));
+  pull_phase(c);
 }
