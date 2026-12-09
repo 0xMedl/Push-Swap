@@ -5,9 +5,9 @@ int window_size(int count) {
   int root;
 
   root = 1;
- :wq while ((root + 1) * (root + 1) <= count)
+  while ((root + 1) * (root + 1) <= count)
     root++;
- return (root + root / 2);
+  return (root + root / 2);
 }
 
 void push_to_b(t_ctx *c, int window) {
@@ -24,22 +24,12 @@ void push_to_b(t_ctx *c, int window) {
   }
 }
 
-void pull_phase(t_ctx *c) {
-  int pushed = 0;
-  t_ctx *curr = c->b.top;
-  int largest = c->b.top->rank;
+static void pull_phase(t_ctx *c) {
   while (c->b.count > 0) {
-    while (largest > c->a.top->rank) {
-      if (c->b.top->rank > largest)
-        do_rb(c);
-      else {
-        c->b.top->rank = largest;
-      }
-    }
-    do_ra(c);
+    bring_to_top_b(c, position_of_rank(&c->b), c->b.count);
+    do_pa(c);
   }
 }
-
 void chunk_sort(t_ctx *c) {
   push_to_b(c, window_size(c->a.count));
   pull_phase(c);

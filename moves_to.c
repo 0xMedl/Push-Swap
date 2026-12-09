@@ -16,3 +16,21 @@ void bring_to_top_a(t_ctx *c, int pos) {
     }
   }
 }
+
+void bring_to_top_b(t_ctx *c, int pos) {
+  int down;
+
+  down = c->b.count - pos;
+
+  if (pos <= down) {
+    while (pos > 0) {
+      do_rb(c);
+      pos--;
+    }
+  } else {
+    while (down > 0) {
+      do_rrb(c);
+      down--;
+    }
+  }
+}
