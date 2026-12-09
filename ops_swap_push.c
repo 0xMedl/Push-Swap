@@ -29,7 +29,7 @@ void do_ss(t_ctx *c) {
 // added ft that push the top of the stack to the other stack { from the stack b
 // to the stack a }
 void do_pa(t_ctx *c) {
-  push_top(t_ctx->b, t_ctx->a);
+  push_top(&c->b, &c->a);
   c->moves.pa++;
   c->moves.total++;
   write(1, "pa\n", 3);
@@ -38,7 +38,7 @@ void do_pa(t_ctx *c) {
 // added ft that push the top of the stack to the other stack { from the stack a
 // to the stack b }
 void do_pb(t_ctx *c) {
-  push_top(t_ctx->a, t_ctx->b);
+  push_top(&c->a, &c->b);
   c->moves.pb++;
   c->moves.total++;
   write(1, "pb\n", 3);
