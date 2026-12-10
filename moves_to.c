@@ -1,36 +1,36 @@
 #include "push_swap.h"
 
 void bring_to_top_a(t_ctx *c, int pos) {
-  int down;
+  int distance;
 
-  down = c->a.count - pos;
-  if (pos <= down) {
+  distance = c->a.count - pos;
+  if (pos <= distance) {
     while (pos > 0) {
       do_ra(c);
       pos--;
     }
   } else {
-    while (down > 0) {
+    while (distance > 0) {
       do_rra(c);
-      down--;
+      distance--;
     }
   }
 }
 
 void bring_to_top_b(t_ctx *c, int pos) {
-  int down;
+  int distance;
 
-  down = c->b.count - pos;
+  distance = c->b.count - pos;
 
-  if (pos <= down) {
+  if (pos <= distance) {
     while (pos > 0) {
       do_rb(c);
       pos--;
     }
   } else {
-    while (down > 0) {
+    while (distance > 0) {
       do_rrb(c);
-      down--;
+      distance--;
     }
   }
 }
