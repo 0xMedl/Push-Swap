@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:15:47 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/12 15:32:17 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:06:20 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,19 @@ int	max_rank(t_stack a)
 	}
 	return (max);
 }
+int	push_or_rotate(int nbr, int	bit)
+{
+	if (((nbr >> bit) & 1)  == 1)//rotate
+		return 1;
+	return 0;//push to b
+}
 void	radix_sort(t_ctx *c)
 {
 	int	max = max_rank(c->a); //max rank in c->a.
-	
+	int bits_needed = how_many_bits(max);
+	int i = 0;
+	while (i < bits_needed)
+	{
+		
+	}
 }
