@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:15:47 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/12 15:26:58 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:32:17 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,16 @@ for every i-th bit for all ranks:
 	2- push everything back to A sorted at the i-th bit
 	3- go to the next bit. 
 */
-
+int	how_many_bits(int	nbr)
+{
+	int ret = 0;
+	while(nbr > 0)
+	{
+		nbr /= 2;
+		ret++;
+	}
+	return (ret);
+}
 int	max_rank(t_stack a)
 {
 	int	max;
@@ -42,5 +51,6 @@ int	max_rank(t_stack a)
 }
 void	radix_sort(t_ctx *c)
 {
-	int	max = max_rank(c->a);//max rank in c->a.
+	int	max = max_rank(c->a); //max rank in c->a.
+	
 }
