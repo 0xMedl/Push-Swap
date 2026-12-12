@@ -1,9 +1,46 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   radix.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 15:15:47 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/12 15:26:58 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 /*
 					-------sort by ranks represented as bits.-------
 for every i-th bit for all ranks:
-	1- look at the digit on the bit. If 0: => push to B, otherwise, rotate down
+	1- look at the digit on the bit. If 0: => push to B, otherwise: rotate down
 	2- push everything back to A sorted at the i-th bit
 	3- go to the next bit. 
 */
+
+int	max_rank(t_stack a)
+{
+	int	max;
+	int	i;
+	t_node	*l;
+
+	i = 0;
+	max = 0;
+	l = a.top;
+	while (i < a.count)
+	{
+		if (l->rank > max)
+		{
+			max = l->rank;
+		}
+		l = l -> next; 
+		i++;
+	}
+	return (max);
+}
+void	radix_sort(t_ctx *c)
+{
+	int	max = max_rank(c->a);//max rank in c->a.
+}
