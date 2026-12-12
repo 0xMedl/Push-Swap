@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:15:47 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/12 16:18:14 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:20:21 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	radix_sort(t_ctx *c)
 	int i = 0;
 	while (i < bits_needed)
 	{
-		traversal(c,)
+		traversal(c,i);
+		i++;
 	}
 }
