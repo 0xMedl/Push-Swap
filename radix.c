@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:15:47 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/12 16:17:23 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:18:14 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,21 @@ void	push_everything_back(t_ctx	*c)
 		do_pa(c);
 		i++;
 	}
+}
+void	traversal(t_ctx *c, int bit)
+{
+	int	i;
+
+	i = 0;
+	while (i < c->a.count)
+	{
+		if (push_or_rotate(c->a.top->rank, bit))
+			do_ra(c);
+		else
+			do_pb(c);
+		i++;
+	}
+	push_everything_back(c);
 }
 
 void	radix_sort(t_ctx *c)
