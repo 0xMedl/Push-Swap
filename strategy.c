@@ -38,4 +38,6 @@ void run_method(t_ctx *c) {
     simple_sort(c);
   else if (c->method == MEDIUM)
     chunk_sort(c);
+  else if (c->method == COMPLEX)
+    radix_sort(c);
 }

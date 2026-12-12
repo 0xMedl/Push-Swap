@@ -38,7 +38,7 @@ static void init_ctx(t_ctx *c) {
                            // not enter any flag
   c->big_o = "O(n log n)"; // big o what the complexity of the method we will
                            // use for sorting
-  c->bench ;
+  c->bench = 0;
   c->strategy = ADAPTIVE;
   c->method = ADAPTIVE;
 }
@@ -55,15 +55,16 @@ int main(int argc, char **argv) {
   init_ctx(&c);
   if (!read_args(&c, argc, argv))
     fail(&c);
-	if (c.a.count > 0)
-	{
-		assign_ranks(&c.a);
-		c.disorder = compute_disorder(&c.a);
-		choose_method(&c);
-		set_labels(&c);
-		if (!is_sorted(&c.a))
-			run_method(&c);
-	}
+  if (c.a.count > 0) {
+    assign_ranks(&c.a);
+    c.disorder = compute_disorder(&c.a);
+    choose_method(&c);
+    set_labels(&c);
+    if (!is_sorted(&c.a))
+      run_method(&c);
+    if (c.bench)
+      print_bench(&c);
+  }
   free_stack(&c.a);
   free_stack(&c.b);
   return 0;
