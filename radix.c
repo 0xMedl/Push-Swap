@@ -26,23 +26,6 @@ static int how_many_bits(int nbr) {
   }
   return (ret);
 }
-static int max_rank(t_stack a) {
-  int max;
-  int i;
-  t_node *l;
-
-  i = 0;
-  max = 0;
-  l = a.top;
-  while (i < a.count) {
-    if (l->rank > max) {
-      max = l->rank;
-    }
-    l = l->next;
-    i++;
-  }
-  return (max);
-}
 
 static int push_or_rotate(int nbr, int bit) {
   if (((nbr >> bit) & 1) == 1) // rotate
@@ -73,8 +56,7 @@ static void traversal(t_ctx *c, int bit) {
 }
 
 void radix_sort(t_ctx *c) {
-  int max = max_rank(c->a); // max rank in c->a.
-  int bits_needed = how_many_bits(max);
+  int bits_needed = how_many_bits(c->a.count - 1);
   int i = 0;
   while (i < bits_needed) {
     traversal(c, i);
