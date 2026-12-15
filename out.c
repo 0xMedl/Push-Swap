@@ -1,14 +1,7 @@
 #include "push_swap.h"
 #include <unistd.h>
 
-int ft_strlen(char *s) {
-  int i = 0;
-  while (s[i])
-    i++;
-  return i;
-}
-
-void put_str(int fd, char *s) { write(fd, s, ft_strlen(s)); }
+void put_str(int fd, char *s) { write(fd, s, str_len(s)); }
 
 void put_nbr(int fd, int n) {
   int digit;
