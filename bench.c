@@ -1,4 +1,5 @@
 #include "push_swap.h"
+#include <unistd.h>
 
 void print_partone(t_ctx *c) {
   put_str(2, "\n[bench] sa:  ");
@@ -43,4 +44,5 @@ void print_bench(t_ctx *c) {
   print_summary(c);
   print_partone(c);
   print_parttwo(c);
+  write(2, "\n", 1);
 }

@@ -19,5 +19,5 @@ void do_rrr(t_ctx *c) {
   rrotate(&c->b);
   c->moves.rrr++;
   c->moves.total++;
-  write(1, "rr\n", 3);
+  write(1, "rrr\n", 4);
 }
