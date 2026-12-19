@@ -1,21 +1,18 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/19 10:26:49 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/19 12:44:41 by elsalama         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-static int get_operation(char *line)
+void	fail(t_ctx *c)
 {
-	char *ops[11] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"};
-	int i;
+	free_stack(&c->a);
+	free_stack(&c->b);
+	write(2, "Error\n", 6);
+	exit(1);
+}
+
+static int	get_operation(char *line)
+{
+	static char	*ops[11] = {"sa", "sb", "ss", "pa", "pb",
+		"ra", "rb", "rr", "rra", "rrb", "rrr"};
+	int			i;
 
 	i = 0;
 	while (i < 11)
@@ -27,26 +24,18 @@ static int get_operation(char *line)
 	return (-1);
 }
 
-void	fail(t_ctx *c)
+static int	read_line(char *line)
 {
-	free_stack(&c->a);
-	free_stack(&c->b);
-	write(2, "Error\n", 6);
-	exit(1);
-}
-
-static int read_operations(char *line)
-{
-	char current;
-	int len;
-	int bytes_read;
+	char	current;
+	int		len;
+	int		bytes_read;
 
 	len = 0;
 	bytes_read = read(0, &current, 1);
 	while (bytes_read > 0 && current != '\n')
 	{
 		if (len >= 3)
-			return (0);
+			return (-1);
 		line[len] = current;
 		len++;
 		bytes_read = read(0, &current, 1);
@@ -59,7 +48,7 @@ static int read_operations(char *line)
 	return (1);
 }
 
-static void run_operation(t_ctx *c, int code)
+static void	run_operation(t_ctx *c, int code)
 {
 	if ((code == 0 || code == 2) && c->a.count > 1)
 		swap_top(&c->a);
@@ -79,26 +68,26 @@ static void run_operation(t_ctx *c, int code)
 		rrotate(&c->b);
 }
 
-static void read_and_apply(t_ctx *c)
+static void	read_and_apply(t_ctx *c)
 {
-	char line[4];
-	int status;
-	int code;
+	char	line[4];
+	int		status;
+	int		code;
 
-	status = read_operations(line);
-	while(status == 1)
+	status = read_line(line);
+	while (status == 1)
 	{
 		code = get_operation(line);
 		if (code == -1)
 			fail(c);
 		run_operation(c, code);
-		status = read_operations(line);
+		status = read_line(line);
 	}
 	if (status == -1)
 		fail(c);
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	t_ctx	c;
 	int		i;
