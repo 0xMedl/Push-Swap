@@ -24,7 +24,8 @@ static int set_flag(t_ctx *c, char *flag) {
 // of it in the ft we just check the sign of the number (passed arguments to the
 // program)
 
-static int read_sign(char **s) {
+int read_sign(char **s)
+{
   int sign;
 
   sign = 1;
@@ -40,7 +41,8 @@ static int read_sign(char **s) {
 // we did change the number using the pointer cuz we need return value 1 or 0 to
 // indicate success or failure of the ft
 
-static int read_number(char **s, int *num) {
+int read_number(char **s, int *num)
+{
   long n;
   int sign;
   int digits;
@@ -67,7 +69,8 @@ static int read_number(char **s, int *num) {
 // here we parce the passed arguments
 // we need ft to add arguments to the stack that passed and was checked by our
 // ft
-static int parce_arg(t_ctx *c, char *s) {
+int parce_arg(t_ctx *c, char *s)
+{
   int num;
   int found;
 

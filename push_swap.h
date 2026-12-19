@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/19 11:51:37 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:40:48 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,8 @@ void sort_three(t_ctx *c);
 void sort_small(t_ctx *c);
 void append_node(t_stack *s, t_node *node);
 void print_summary(t_ctx *c);
+void fail(t_ctx *c);
+int read_number(char **s, int *num);
+int read_sign(char **s);
+int parce_arg(t_ctx *c, char *s);
 #endif
