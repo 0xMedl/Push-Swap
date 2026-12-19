@@ -5,6 +5,10 @@ void put_str(int fd, char *s) { write(fd, s, str_len(s)); }
 
 void put_nbr(int fd, int n) {
   char digit;
+  if (n < 0) {
+    write(fd, "-", 1);
+    n = -n;
+  }
   if (n >= 10)
     put_nbr(fd, n / 10);
   digit = '0' + n % 10;
