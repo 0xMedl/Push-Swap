@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:19:57 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/06 13:20:03 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:37:51 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ static void init_ctx(t_ctx *c) {
   c->strategy = ADAPTIVE;
   c->method = ADAPTIVE;
 }
-static void fail(t_ctx *c) {
+void fail(t_ctx *c)
+{
   free_stack(&c->a); // free stack if there any error
   free_stack(&c->b);
   write(2, "Error\n", 6); // print error to indicat errors
