@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static void	append_node(t_stack *s, t_node *node)
+void	append_node(t_stack *s, t_node *node)
 {
 	t_node *tail;
 
