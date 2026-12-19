@@ -17,7 +17,7 @@ static int	get_operation(char *line)
 	i = 0;
 	while (i < 11)
 	{
-		if (!same_str(line, ops[i]))
+		if (same_str(line, ops[i]))
 			return (i);
 		i++;
 	}
@@ -106,6 +106,7 @@ int	main(int argc, char **argv)
 		i++;
 	}
 	read_and_apply(&c);
+	assign_ranks(&c.a);
 	if (is_sorted(&c.a) && c.b.count == 0)
 		write(1, "OK\n", 3);
 	else
