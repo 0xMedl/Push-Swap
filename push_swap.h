@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/06 12:54:02 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:51:37 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,6 @@ void chunk_sort(t_ctx *c);
 void radix_sort(t_ctx *c);
 void sort_three(t_ctx *c);
 void sort_small(t_ctx *c);
+void append_node(t_stack *s, t_node *node);
 void print_summary(t_ctx *c);
 #endif
