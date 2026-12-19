@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:26:49 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/19 11:46:19 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:57:54 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ int main(int argc, char **argv)
 	int	nbr;
 	t_stack	*a;
 	t_stack	*b;
+	t_node *node;
 	if (!ft_initialize(a, b, argv[1]))
 	{
 		return 0;//error (to be modified later.)
@@ -79,7 +80,12 @@ int main(int argc, char **argv)
 		{
 			return 0;//error
 		}
-		
+		node = malloc(sizeof(t_node));
+		if (!node)
+			return (0);
+		node->number = nbr;
+		node->rank = 0;//rank does not matter here because we're not performing any sorting ops.
+		append_node(a, node);
 		i++;
 	}
 }
