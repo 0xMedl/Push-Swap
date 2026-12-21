@@ -12,9 +12,6 @@
 
 #include "push_swap.h"
 
-// this ft assign ranks to every number we compare every number by all the other
-// numbers in the list we start from the top of the list every time in out inner
-// loop like we have { 8, -33, 1000 } ranks will assign this { 1, 0, 2 }
 void	assign_ranks(t_stack *s)
 {
 	t_node	*curr;
@@ -41,8 +38,6 @@ void	assign_ranks(t_stack *s)
 	}
 }
 
-// this ft compute mistakes check every number in our stack and see if any one
-// smalled than it and add + 1t our returned
 static long	count_mistakes(t_stack *s)
 {
 	t_node	*curr;
@@ -71,9 +66,6 @@ static long	count_mistakes(t_stack *s)
 	return (mistakes);
 }
 
-// this ft compute disorder 1 is the stack fully reversed 0.5 partially reversed
-// 0 is sorted we use mistakes and we dived it by our pairs we have like every
-// one with the other the formula is ({count * count - 1} / 2)
 double	compute_disorder(t_stack *s)
 {
 	double	pairs;
@@ -84,8 +76,6 @@ double	compute_disorder(t_stack *s)
 	return ((double)count_mistakes(s) / pairs);
 }
 
-// ft for checking is the passed number is sorted if it sorted we need to sort
-// it
 int	is_sorted(t_stack *s)
 {
 	t_node	*curr;

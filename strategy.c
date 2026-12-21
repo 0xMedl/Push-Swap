@@ -12,8 +12,6 @@
 
 #include "push_swap.h"
 
-// this ft we choose the method if we have the default one based on disrder
-// (ADAPTIVE)
 void	choose_method(t_ctx *c)
 {
 	c->method = c->strategy;
@@ -27,8 +25,6 @@ void	choose_method(t_ctx *c)
 		c->method = COMPLEX;
 }
 
-// we set lables for each passed flag because adaptive can use simple , medium
-// and Complex based on the disorder
 void	set_labels(t_ctx *c)
 {
 	c->name = "Adaptive";
@@ -45,7 +41,6 @@ void	set_labels(t_ctx *c)
 		c->big_o = "O(n\xe2\x88\x9an)";
 }
 
-// this ft run method based on the strategy and method selected
 void	run_method(t_ctx *c)
 {
 	if (c->method == SIMPLE)

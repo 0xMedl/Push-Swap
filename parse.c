@@ -12,8 +12,6 @@
 
 #include "push_swap.h"
 
-// ft parse each flag and see if it in the input just check and assign its flag
-// that we will work with it
 static int	set_flag(t_ctx *c, char *flag)
 {
 	if (same_str(flag, "--bench"))
@@ -31,9 +29,6 @@ static int	set_flag(t_ctx *c, char *flag)
 	return (1);
 }
 
-// we will use double pointer just to change the real pointer not just the copy
-// of it in the ft we just check the sign of the number (passed arguments to the
-// program)
 int	read_sign(char **s)
 {
 	int	sign;
@@ -48,9 +43,6 @@ int	read_sign(char **s)
 	return (sign);
 }
 
-// read the number just check like atoi check positive negative and store them
-// we did change the number using the pointer cuz we need return value 1 or 0 to
-// indicate success or failure of the ft
 int	read_number(char **s, int *num)
 {
 	long	n;
@@ -75,9 +67,6 @@ int	read_number(char **s, int *num)
 	return (1);
 }
 
-// here we parce the passed arguments
-// we need ft to add arguments to the stack that passed and was checked by our
-// ft
 int	parce_arg(t_ctx *c, char *s)
 {
 	int	num;
@@ -101,7 +90,6 @@ int	parce_arg(t_ctx *c, char *s)
 	return (found);
 }
 
-// read the arguments and check if its match using helper ft named set flag
 int	read_args(t_ctx *c, int argc, char **argv)
 {
 	int	arg;

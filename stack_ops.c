@@ -12,23 +12,18 @@
 
 #include "push_swap.h"
 
-// this ft rotate the stack we just change the top will point to the next
-// (circular linked list will help in this)
 void	rotate(t_stack *s)
 {
 	if (s->count > 1)
 		s->top = s->top->next;
 }
 
-// this ft reverse rotate we just change the prev pointer of the top to point to
-// prev
 void	rrotate(t_stack *s)
 {
 	if (s->count > 1)
 		s->top = s->top->prev;
 }
 
-// this we will swap the 2 number on top and swap and also there rank
 void	swap_top(t_stack *s)
 {
 	int	hold;

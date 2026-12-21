@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-// count the window size of the chunk
 static int	window_size(int count)
 {
 	int	root;

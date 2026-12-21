@@ -12,9 +12,6 @@
 
 #include "push_swap.h"
 
-// sort just the three lefts in the stack if we have like top = 10 , mid = 8 ,
-// bot = 20 we just need to swap top and mid and we got the stack sorted
-// we have 5 combs of how the 3 numbers are not sorted
 void	sort_three(t_ctx *c)
 {
 	int	top;
@@ -42,7 +39,6 @@ void	sort_three(t_ctx *c)
 		do_rra(c);
 }
 
-// this ft sort the left in the the stack a
 void	sort_small(t_ctx *c)
 {
 	if (c->a.count == 2 && c->a.top->rank > c->a.top->next->rank)

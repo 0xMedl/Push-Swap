@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-// added ft swap the top of stack a and increment the operation and total
 void	do_sa(t_ctx *c)
 {
 	swap_top(&c->a);
@@ -21,7 +20,6 @@ void	do_sa(t_ctx *c)
 	write(1, "sa\n", 3);
 }
 
-// added ft that swap the top of stack b and increment the operation and total
 void	do_sb(t_ctx *c)
 {
 	swap_top(&c->b);
@@ -30,8 +28,6 @@ void	do_sb(t_ctx *c)
 	write(1, "sb\n", 3);
 }
 
-// added ft that do swap of both top stack and increment it as 1 operation make
-// it help full to shrink our operation counter
 void	do_ss(t_ctx *c)
 {
 	swap_top(&c->a);
@@ -41,8 +37,6 @@ void	do_ss(t_ctx *c)
 	write(1, "ss\n", 3);
 }
 
-// added ft that push the top of the stack to the other stack { from the stack b
-// to the stack a }
 void	do_pa(t_ctx *c)
 {
 	push_top(&c->b, &c->a);
@@ -51,8 +45,6 @@ void	do_pa(t_ctx *c)
 	write(1, "pa\n", 3);
 }
 
-// added ft that push the top of the stack to the other stack { from the stack a
-// to the stack b }
 void	do_pb(t_ctx *c)
 {
 	push_top(&c->a, &c->b);
