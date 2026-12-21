@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   list.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/19 12:40:48 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	append_node(t_stack *s, t_node *node)
 {
-	t_node *tail;
+	t_node	*tail;
 
 	if (s->count == 0)
 	{
@@ -21,19 +33,19 @@ void	append_node(t_stack *s, t_node *node)
 	s->count++;
 }
 
-//this ft help us add the number to our stack we need steps to stop at the last node cuz we worked with circular doubly linked list where the last node is point to the first one if we doo != NULL its will loop forever -_-
-
-int add_number(t_ctx *c, int num)
+// this ft helps us add the number to our stack; we need steps to stop at the
+// last node cuz we worked with circular doubly linked list where the last node
+// points to the first one if we do != NULL it will loop forever -_-
+int	add_number(t_ctx *c, int num)
 {
-	t_node *node;
-	t_node *curr;
-	int steps;
+	t_node	*node;
+	t_node	*curr;
+	int		steps;
 
 	curr = c->a.top;
 	steps = 0;
-	while(steps < c->a.count)
+	while (steps < c->a.count)
 	{
-		//count is how many numbers in our list
 		if (curr->number == num)
 			return (0);
 		curr = curr->next;
@@ -48,18 +60,17 @@ int add_number(t_ctx *c, int num)
 	return (1);
 }
 
-//added function that free the stack if any error happned
-//again we use count because its circular linked list we store how much number we have in our node
-
-void free_stack(t_stack *s)
+// added function that frees the stack if any error happened
+// again we use count because it is a circular linked list
+void	free_stack(t_stack *s)
 {
-	t_node *curr;
-	t_node *after;
-	int	step;
+	t_node	*curr;
+	t_node	*after;
+	int		step;
 
 	curr = s->top;
 	step = 0;
-	while(step < s->count)
+	while (step < s->count)
 	{
 		after = curr->next;
 		free(curr);

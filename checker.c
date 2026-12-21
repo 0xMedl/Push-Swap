@@ -1,12 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/19 10:26:49 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/19 17:52:35 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-void	fail(t_ctx *c)
-{
-	free_stack(&c->a);
-	free_stack(&c->b);
-	write(2, "Error\n", 6);
-	exit(1);
-}
+#include "push_swap.h"
 
 static int	get_operation(char *line)
 {
