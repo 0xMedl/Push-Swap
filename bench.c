@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-
 void	print_partone(t_ctx *c)
 {
 	put_str(2, "\n[bench] sa:  ");
