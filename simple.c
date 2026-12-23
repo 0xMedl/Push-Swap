@@ -1,0 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
+/*   Updated: 2026/12/19 12:40:48 by elsalama         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	simple_sort(t_ctx *c)
+{
+	int	want;
+
+	want = 0;
+	while (c->a.count > 3)
+	{
+		bring_to_top_a(c, position_of_rank(&c->a, want));
+		do_pb(c);
+		want++;
+	}
+	sort_small(c);
+	while (c->b.count > 0)
+		do_pa(c);
+}
