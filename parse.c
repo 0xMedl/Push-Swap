@@ -6,7 +6,7 @@
 /*   By: elsalama <elsalama@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 12:53:56 by elsalama          #+#    #+#             */
-/*   Updated: 2026/12/19 12:40:48 by elsalama         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:30:31 by elsalama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,5 +106,7 @@ int	read_args(t_ctx *c, int argc, char **argv)
 			return (0);
 		arg++;
 	}
+	if (argc > 1 && c->a.count == 0)
+		return (0);
 	return (1);
 }
