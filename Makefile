@@ -11,7 +11,7 @@ SRCS		= main.c parse.c list.c stack_ops.c stack_push.c ops_swap_push.c \
 
 OBJS		= $(SRCS:.c=.o)
 
-OBJS_COMMON	= parse.o list.o stack_ops.o stack_push.c ops_swap_push.o \
+OBJS_COMMON	= parse.o list.o stack_ops.o stack_push.o ops_swap_push.o \
 			  ops_rot.o ops_rrot.o utils.o stack_find.o rank.o
 
 all: $(NAME)
