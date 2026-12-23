@@ -18,19 +18,23 @@ Key features of this implementation:
 
 ### Compilation
 
-Compile `push_swap`:
+Use the provided `Makefile`:
 
 ```bash
-cc -Wall -Wextra -Werror main.c parse.c list.c stack_ops.c stack_push.c \
-	stack_find.c ops_swap_push.c ops_rot.c ops_rrot.c out.c rank.c \
-	strategy.c simple.c sort_small.c chunk.c radix.c bench.c -o push_swap
-```
+# Build push_swap (mandatory)
+make
 
-Compile the bonus `checker`:
+# Build both push_swap and the bonus checker
+make bonus
 
-```bash
-cc -Wall -Wextra -Werror checker_bonus.c parse.c list.c stack_ops.c \
-	stack_push.c stack_find.c out.c rank.c -o checker
+# Remove object files
+make clean
+
+# Remove object files and executables
+make fclean
+
+# Rebuild from scratch
+make re
 ```
 
 ### Execution
@@ -81,7 +85,7 @@ Invalid inputs (non-numeric tokens, overflow outside `[INT_MIN, INT_MAX]`, dupli
 ## Algorithms and Complexity Proofs
 
 Before sorting, `assign_ranks` (`rank.c`) maps every integer to its unique rank in `[0, n - 1]`.  
-Stacks are stored as **circular doubly linked lists** (`t_node` / `t_stack` in `push_swap.h`), so every primitive stack operation (`swap_top`, `push_top`, `rotate`, `rrotate`) runs in **O(1)** time.
+Stacks are stored as **circular doubly linked lists** (`t_node` / `t_stack` in `push_swap.h`), so every primitive stack operation (`swap_top`, `push_top`, `rotate`, `rrotate`) runs in **O(1)** time. All algorithm complexities below are analyzed in the **Push_swap operation model** (total stack operations emitted).
 
 ### 1. Disorder Metric (`rank.c`)
 
@@ -93,7 +97,7 @@ disorder = mistakes / (n * (n - 1) / 2)   ∈ [0.0, 1.0]
 
 - `0.0` means the stack is already sorted.
 - `1.0` means the stack is strictly reverse-sorted.
-- Computing disorder checks every pair `(i, j)` with `i < j`, taking `n(n - 1) / 2 = O(n²)` comparisons in CPU time and **0 stack operations**.
+- Computing disorder checks every pair `(i, j)` with `i < j`, taking `n(n - 1) / 2 = O(n²)` CPU comparisons and **0 stack operations**.
 
 ### 2. Adaptive Strategy Selection (`strategy.c`)
 
@@ -105,48 +109,50 @@ When `--adaptive` (default) is selected:
 | `0.2 <= disorder < 0.5` | Medium (`chunk_sort`) | `O(n√n)` |
 | `disorder >= 0.5` | Complex (`radix_sort`) | `O(n log n)` |
 
-Justification:
-- **Small or nearly sorted inputs (`count <= 5` or `disorder < 0.2`)**: constant/small overhead makes `simple_sort` efficient and keeps `sort_three` within at most 2 operations.
-- **Moderately disordered inputs (`0.2 <= disorder < 0.5`)**: chunk sorting leverages the circular doubly linked list and shortest-path rotation (`bring_to_top_b`) for strong practical operation counts.
-- **Heavily disordered inputs (`disorder >= 0.5`)**: binary radix sort gives a deterministic `O(n log n)` upper bound unaffected by worst-case input permutations.
+**Rationale for thresholds and strategy selection:**
+- **Tiny or low-disorder inputs (`count <= 5` or `disorder < 0.2`)**: handles 2–5 elements with minimal constant overhead (`sort_three` takes at most 2 operations) and satisfies the subject's `O(n²)` low-disorder regime.
+- **Moderate-disorder inputs (`0.2 <= disorder < 0.5`)**: sliding-window chunk sorting leverages the circular doubly linked list and shortest-path rotations (`bring_to_top_b`) to achieve `O(n√n)` operations with low practical move counts.
+- **High-disorder inputs (`disorder >= 0.5`)**: binary LSD radix sort provides a deterministic `O(n log n)` upper bound unaffected by worst-case input permutations.
 
 ---
 
 ### 3. Simple Sort Proof — `O(n²)` (`simple.c`, `sort_small.c`)
 
-- We find the smallest rank `n - 3` times. Each time, bringing it to the top takes at most `n / 2` rotations (`ra` or `rra`), plus `1` `pb`.
-- Sorting the last 3 elements (`sort_three`) takes at most `2` operations.
-- Pushing everything back takes `n - 3` `pa` operations.
-- **Result:** roughly `(n × n/2) + n` operations → **`O(n²)`**.
+- Minimum extraction finds the smallest remaining rank `n - 3` times. Bringing it to the top of `a` via shortest-path rotation (`bring_to_top_a`) takes at most `⌊m / 2⌋` rotations (`ra` or `rra`) when `m` elements remain, plus `1` `pb`.
+- Sorting the final 3 elements (`sort_three`) takes at most `2` operations.
+- Pushing all extracted elements back from `b` to `a` takes `n - 3` `pa` operations.
+- **Upper bound:** `Σ(m / 2) + 2(n - 3) + 2 ≈ n² / 4 + O(n)` → **`O(n²)`**.
 
 ---
 
 ### 4. Medium / Chunk Sort Proof — `O(n√n)` (`chunk.c`)
 
-- The stack is divided using a window size of `w ≈ 1.5√n` (`window_size`).
-- **Push phase:** elements inside the window are pushed to `b` (`pb`), rotating smaller ones down (`rb`), splitting `n` elements into about `√n` chunks.
-- **Pull phase:** each of the `n` maximum ranks is brought to the top of `b` along the shorter path (`bring_to_top_b`), which stays near `O(√n)` steps on average, and pushed back to `a` (`pa`).
-- **Result:** `n` elements × `O(√n)` work → **`O(n√n)`**.
+- `window_size` computes `w = ⌊√n⌋ + ⌊√n⌋ / 2 ≈ 1.5√n = Θ(√n)` using integer math (0 stack operations).
+- **Push phase (`push_to_b`):** every element is pushed once (`n` `pb` ops) and rotated to the bottom of `b` at most once (`≤ n` `rb` ops). Whenever `p` elements have been pushed, at least `w + 1` qualifying ranks (`≤ p + w`) remain in `a`, so each full lap of at most `n` `ra` rotations removes at least `w` elements. Across at most `⌈n / w⌉` laps, `ra` operations are bounded by `O(n² / w) = O(n√n)`.
+- **Pull phase (`pull_phase`):** because elements were layered into an hourglass distribution in `b` within window width `w`, each maximum rank is within `O(w) = O(√n)` rotations of the top or bottom of `b`. Extracting all `n` ranks via shortest-path rotation (`bring_to_top_b`) + `pa` takes `n × O(√n) = O(n√n)` operations.
+- **Upper bound:** `O(n√n) + O(n√n)` → **`O(n√n)`**.
 
 ---
 
-### 5. Complex / Binary Radix Sort Proof — `O(n log n)` (`radix.c`)
+### 5. Complex / Binary LSD Radix Sort Proof — `O(n log n)` (`radix.c`)
 
-- Each rank is in `[0, n - 1]`, so it needs `⌈log₂ n⌉` binary bits (`how_many_bits`).
-- For each bit pass, we check all `n` elements once (`ra` if bit is `1`, `pb` if bit is `0`) and push all `0`-bit elements back (`pa`).
-- That is at most `2n` operations per bit pass (`~1.5n` on average).
-- **Result:** `⌈log₂ n⌉` passes × `≤ 2n` operations → **`O(n log n)`**.
+- Each rank lies in `[0, n - 1]`, requiring `d = ⌈log₂ n⌉` binary bits (`how_many_bits`).
+- For each bit position from least significant (`0`) to most significant (`d - 1`), `traversal` inspects all `n` elements in `a` once (`ra` if bit is `1`, `pb` if bit is `0`), then `push_everything_back` returns all `0`-bit elements from `b` to `a` (`pa`).
+- Each bit pass emits at most `2n` operations (`~1.5n` on average).
+- **Upper bound:** `⌈log₂ n⌉ × 2n` → **`O(n log n)`**.
+
+---
 
 ### 6. Space Complexity
 
-- Each stack node (`t_node`) holds two integers and two pointers (`O(1)` space).
-- Total memory allocated for `n` input integers is strictly **`O(n)`** across both stacks.
+- Each stack node (`t_node`) stores two integers and two pointers (`O(1)` memory).
+- All algorithms operate in place across stacks `a` and `b` using only constant auxiliary variables, giving strictly **`O(n)`** total space complexity.
 
 ---
 
 ## Benchmark Mode (`--bench`)
 
-When `--bench` is passed, summary statistics are written to `stderr` so `stdout` remains pure for piping into `checker`:
+When `--bench` is passed, summary statistics are written to `stderr` so `stdout` remains clean for piping into `checker`:
 
 ```text
 [bench] disorder:  <percentage>
@@ -162,13 +168,15 @@ When `--bench` is passed, summary statistics are written to `stderr` so `stdout`
 
 | File | Responsibility |
 | :--- | :--- |
+| `Makefile` | Build targets (`all`, `bonus`, `clean`, `fclean`, `re`) for `push_swap` and `checker` |
 | `push_swap.h` | Data structures, strategy constants, and function prototypes |
 | `main.c` | Program entry point, context initialization, and execution flow |
-| `parse.c` | CLI flag parsing, integer validation, and overflow checks |
-| `list.c` | Node creation, duplicate detection, and memory cleanup |
+| `parse.c` | CLI flag parsing, integer validation, and 32-bit overflow checks |
+| `list.c` | Circular doubly linked list node creation, duplicate detection, and memory cleanup |
 | `stack_ops.c` | Low-level `rotate`, `rrotate`, and `swap_top` primitives |
 | `stack_push.c` | Low-level `push_top` primitive between stacks |
-| `stack_find.c` | Rank lookup and shortest-rotation helpers |
+| `stack_find.c` | Rank position lookup (`position_of_rank`) |
+| `moves_to.c` | Shortest-path rotation helpers (`bring_to_top_a`, `bring_to_top_b`) |
 | `ops_swap_push.c` | Tracked `sa`, `sb`, `ss`, `pa`, `pb` operations |
 | `ops_rot.c` | Tracked `ra`, `rb`, `rr` operations |
 | `ops_rrot.c` | Tracked `rra`, `rrb`, `rrr` operations |
@@ -176,11 +184,28 @@ When `--bench` is passed, summary statistics are written to `stderr` so `stdout`
 | `strategy.c` | Adaptive strategy selector, complexity labels, and dispatcher |
 | `simple.c` | Simple sorting strategy (`O(n²)`) |
 | `sort_small.c` | Specialized sorting routines for 2–3 elements |
-| `chunk.c` | Chunk-based sorting strategy (`O(n√n)`) |
-| `radix.c` | Binary radix sort strategy (`O(n log n)`) |
+| `chunk.c` | Sliding-window chunk sorting strategy (`O(n√n)`) |
+| `radix.c` | Binary LSD radix sort strategy (`O(n log n)`) |
 | `bench.c` | Benchmark statistics formatting and output to `stderr` |
-| `out.c` | Output helpers and error handling |
-| `checker_bonus.c` | Bonus checker reading operations from `stdin` |
+| `out.c` | Output helpers (`put_str`, `put_nbr`, `put_percent`) |
+| `utils.c` | String helpers (`str_len`, `same_str`) and error handling (`fail`) |
+| `checker_bonus.c` | Bonus checker reading and executing operations from `stdin` |
+
+---
+
+## Individual Contributions
+
+- **`elsalama`**:
+  - Implemented the **Medium (`chunk.c`)** sliding-window chunk sort and **Complex (`radix.c`)** binary LSD radix sort algorithms.
+  - Derived and documented the temporal complexity proofs for both chunk sort (`O(n√n)`) and binary radix sort (`O(n log n)`).
+  - Contributed to input parsing (`parse.c`) and the bonus **`checker`** program (`checker_bonus.c`).
+- **`molaoui`**:
+  - Designed the core project architecture, data structures (`push_swap.h`), circular doubly linked list management (`list.c`), and main execution pipeline (`main.c`).
+  - Implemented the low-level stack primitives (`stack_ops.c`, `stack_push.c`), tracked operation wrappers (`ops_swap_push.c`, `ops_rot.c`, `ops_rrot.c`), and stack navigation helpers (`stack_find.c`, `moves_to.c`).
+  - Implemented coordinate compression and disorder calculation (`rank.c`), the **Simple** and small-stack sorting strategies (`simple.c`, `sort_small.c`), and the **Adaptive** strategy dispatcher (`strategy.c`).
+  - Implemented core argument/flag parsing (`parse.c`), benchmark formatting and output utilities (`bench.c`, `out.c`, `utils.c`), the `Makefile`, and collaborated on the bonus **`checker`**.
+
+Both learners reviewed, tested, and verified the entire codebase together and understand all mandatory and bonus components.
 
 ---
 
@@ -192,8 +217,8 @@ When `--bench` is passed, summary statistics are written to `stderr` so `stdout`
 - Circular doubly linked list data structures in C.
 
 ### AI Usage
-AI assistance was used only for:
-- Learning about complexity analysis .
-- Searching about multiple algorithms.
+AI tools were used strictly as a learning and review aid for the following tasks and parts of the project:
+- **Algorithm research and complexity analysis:** exploring candidate Push_swap sorting strategies and studying formal Big-O upper-bound proofs for `chunk_sort` (`O(n√n)`) and `radix_sort` (`O(n log n)`).
+- **Testing and review:** identifying parsing/checker edge cases and verifying documentation completeness against project requirements.
 
-All source code implementation, debugging, and algorithm design were written and verified by the learner (`molaoui elsalama`).
+All source code implementation, debugging, and testing were written and verified by both learners (`molaoui` and `elsalama`).
