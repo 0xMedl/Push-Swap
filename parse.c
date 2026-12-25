@@ -95,6 +95,8 @@ int	read_args(t_ctx *c, int argc, char **argv)
 	int	arg;
 
 	arg = 1;
+	if (!argv || !argv[arg])
+    	return (0);
 	while (arg < argc)
 	{
 		if (argv[arg][0] == '-' && argv[arg][1] == '-')
